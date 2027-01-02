@@ -16,10 +16,14 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install dependencies
-        run: echo npm install
+        run: npm install
 
       - name: Build Vite
-        run: echo npm run build
+        run: npm run build
+
+      - name: Copy meta
+        run: |
+          cp metadata.json ./dist
 
       - name: Verify build
         run: |
